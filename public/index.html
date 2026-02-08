@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TempMail Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">✉️</span>
+        <span class="logo-text">TempMail Pro</span>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="ghost-button" type="button">🌙 Dark</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="email-card">
+          <h1>Your temporary inbox</h1>
+          <p class="subtitle">Auto-refreshing inbox that expires in 24 hours.</p>
+          <div class="email-row">
+            <input id="emailAddress" type="text" readonly />
+            <button id="copyButton" class="primary" type="button">Copy</button>
+          </div>
+          <div class="controls">
+            <label class="select-wrapper">
+              <span>Domain</span>
+              <select id="domainSelect"></select>
+            </label>
+            <button id="regenButton" class="secondary" type="button">Regenerate</button>
+          </div>
+          <div class="toggles">
+            <label>
+              <input id="soundToggle" type="checkbox" />
+              Sound on new mail
+            </label>
+          </div>
+          <div class="meta" id="expiryInfo"></div>
+        </div>
+      </section>
+
+      <section class="inbox">
+        <div class="inbox-header">
+          <h2>Inbox</h2>
+          <span id="refreshStatus">Refreshing every 5s</span>
+        </div>
+        <div id="emptyState" class="empty">No messages yet. Incoming mail will appear here.</div>
+        <ul id="messageList" class="message-list"></ul>
+      </section>
+
+      <section id="messageDetail" class="message-detail hidden">
+        <div class="message-detail-header">
+          <div>
+            <h3 id="detailSubject"></h3>
+            <div class="detail-meta">
+              <span id="detailSender"></span>
+              <span id="detailTime"></span>
+            </div>
+          </div>
+          <button id="deleteButton" class="danger" type="button">Delete</button>
+        </div>
+        <div id="detailContent" class="message-content"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built for demo purposes. Incoming mail delivered via webhook.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
